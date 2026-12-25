@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Natal, Denick! 🎄</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at bottom, #1b2a4a 0%, #0d1629 55%, #070b14 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Snow Canvas */
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle ground snow */
+    .ground {
+      position: fixed;
+      bottom: -20px;
+      left: -10%;
+      width: 120%;
+      height: 110px;
+      background: radial-gradient(ellipse at center, #eef6ff 0%, #cddff5 65%, #9cb6d8 100%);
+      border-radius: 50% 50% 0 0;
+      z-index: 2;
+      box-shadow: 0 -10px 40px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Header hint */
+    .hint {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      padding: 10px 22px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: #ffe8a3;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: floatHint 3s ease-in-out infinite;
+    }
+
+    @keyframes floatHint {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+
+    /* Scene container */
+    .scene {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    /* Christmas Tree SVG */
+    .tree-svg {
+      width: min(88vw, 420px);
+      height: auto;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Clickable Star */
+    .star-group {
+      cursor: pointer;
+      transform-origin: 200px 58px;
+      animation: starPulse 2s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .star-group:hover {
+      transform: scale(1.16);
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.95));
+    }
+
+    @keyframes starPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7)); }
+      50% { filter: drop-shadow(0 0 24px rgba(255, 230, 80, 1)); }
+    }
+
+    /* Twinkling lights */
+    .light {
+      animation: twinkle 1.8s infinite alternate;
+    }
+    .light.l2 { animation-delay: 0.4s; }
+    .light.l3 { animation-delay: 0.8s; }
+    .light.l4 { animation-delay: 1.2s; }
+    .light.l5 { animation-delay: 1.5s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; transform-origin: center; }
+      to { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+    }
+
+    /* Sparkle particles on click */
+    .sparkle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 20;
+      animation: pop 0.8s ease-out forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 22, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Letter Card */
+    .card {
+      position: relative;
+      width: min(94vw, 820px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(145deg, #fffaf0 0%, #f8ebd2 100%);
+      color: #2b1d12;
+      border-radius: 24px;
+      border: 3px solid #d4af37;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 215, 0, 0.25);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      transform: scale(0.86) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .card {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: #8b1e24;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #b1262e;
+      transform: scale(1.08);
+    }
+
+    .letter-content h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      color: #9c1c23;
+      margin-bottom: 14px;
+      line-height: 1.1;
+    }
+
+    .letter-text {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      line-height: 1.75;
+      color: #3a2618;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 18px 20px;
+      border-left: 4px solid #c99a2e;
+      border-radius: 12px;
+      font-weight: 400;
+    }
+
+    .letter-sign {
+      margin-top: 14px;
+      font-weight: 600;
+      color: #1f5c35;
+      font-size: 0.95rem;
+    }
+
+    .photo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+      transform: rotate(2deg);
+      border: 1px solid #e6d6b8;
+    }
+
+    .photo-box img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.25rem;
+      color: #8b1e24;
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+      .photo-box {
+        transform: rotate(0deg);
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow"></canvas>
+
+  <div class="hint">✨ Clique na estrela no topo da árvore ✨</div>
+
+  <div class="scene">
+    <svg class="tree-svg" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+      <!-- Trunk -->
+      <rect x="174" y="380" width="52" height="65" rx="6" fill="#5c3a21" />
+      <rect x="174" y="380" width="16" height="65" rx="4" fill="#472b16" />
+
+      <!-- Tree Layers -->
+      <!-- Bottom Layer -->
+      <polygon points="200,200 50,390 350,390" fill="#14532d" />
+      <polygon points="200,200 50,390 200,390" fill="#0f4223" />
+
+      <!-- Middle Layer -->
+      <polygon points="200,130 80,295 320,295" fill="#166534" />
+      <polygon points="200,130 80,295 200,295" fill="#11522a" />
+
+      <!-- Top Layer -->
+      <polygon points="200,65 115,195 285,195" fill="#15803d" />
+      <polygon points="200,65 115,195 200,195" fill="#136a33" />
+
+      <!-- Garland -->
+      <path d="M135,165 Q200,200 265,165" stroke="#d4af37" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M105,260 Q200,310 295,260" stroke="#d4af37" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M72,355 Q200,405 328,355" stroke="#d4af37" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+      <!-- Ornaments & Lights -->
+      <circle class="light" cx="170" cy="145" r="7" fill="#ff4d4d" />
+      <circle class="light l2" cx="230" cy="155" r="7" fill="#ffd700" />
+      <circle class="light l3" cx="200" cy="120" r="6" fill="#38bdf8" />
+
+      <circle class="light l2" cx="145" cy="235" r="8" fill="#ffd700" />
+      <circle class="light l4" cx="205" cy="220" r="8" fill="#ff4d4d" />
+      <circle class="light l5" cx="260" cy="240" r="8" fill="#f472b6" />
+      <circle class="light" cx="180" cy="272" r="7" fill="#38bdf8" />
+      <circle class="light l3" cx="235" cy="275" r="7" fill="#4ade80" />
+
+      <circle class="light l3" cx="115" cy="340" r="9" fill="#ff4d4d" />
+      <circle class="light l5" cx="170" cy="328" r="9" fill="#ffd700" />
+      <circle class="light l2" cx="230" cy="332" r="9" fill="#38bdf8" />
+      <circle class="light" cx="285" cy="345" r="9" fill="#ff4d4d" />
+      <circle class="light l4" cx="140" cy="372" r="7" fill="#f472b6" />
+      <circle class="light l2" cx="260" cy="372" r="7" fill="#ffd700" />
+
+      <!-- Presents -->
+      <g>
+        <rect x="82" y="405" width="58" height="42" rx="4" fill="#b91c1c" />
+        <rect x="106" y="405" width="10" height="42" fill="#ffd700" />
+        <rect x="82" y="421" width="58" height="9" fill="#ffd700" />
+      </g>
+      <g>
+        <rect x="255" y="398" width="66" height="49" rx="4" fill="#1d4ed8" />
+        <rect x="283" y="398" width="10" height="49" fill="#f8fafc" />
+        <rect x="255" y="418" width="66" height="9" fill="#f8fafc" />
+      </g>
+      <g>
+        <rect x="148" y="416" width="44" height="31" rx="4" fill="#ca8a04" />
+        <rect x="166" y="416" width="8" height="31" fill="#b91c1c" />
+      </g>
+
+      <!-- Clickable Star -->
+      <g class="star-group" id="starBtn" role="button" aria-label="Abrir carta de Natal">
+        <polygon
+          points="200,14 214,46 248,49 222,71 230,104 200,86 170,104 178,71 152,49 186,46"
+          fill="#ffd700"
+          stroke="#fff3b0"
+          stroke-width="2.5"
+        />
+        <polygon
+          points="200,26 209,48 232,50 214,65 219,88 200,76 181,88 186,65 168,50 191,48"
+          fill="#fff099"
+          opacity="0.7"
+        />
+      </g>
+    </svg>
+  </div>
+
+  <div class="ground"></div>
+
+  <!-- Letter Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="card">
+      <button class="close-btn" id="closeBtn" aria-label="Fechar carta">&times;</button>
+      <div class="letter-content">
+        <h1>Feliz Natal, Denick! 🎄</h1>
+        <p class="letter-text">
+          FELIZ NATAL DENICK, faz pouco tempo desde que a nós nos conhecemos, mas você já se tornou uma das minhas melhores amizades! Cê é fodastico mlk, feliz natal.
+        </p>
+        <div class="letter-sign">Com carinho e muita amizade ⭐</div>
+      </div>
+      <div class="photo-box">
+        <img src="265304.jpg" alt="Foto especial de Natal" />
+        <span class="photo-caption">Feliz Natal!</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Snowfall Canvas Animation
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function createFlakes() {
+      const count = Math.min(160, Math.floor((w * h) / 7000));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3.2 + 1.2,
+        d: Math.random() * 1.4 + 0.5,
+        drift: Math.random() * 0.8 - 0.4,
+        alpha: Math.random() * 0.6 + 0.35
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+        f.y += f.d;
+        f.x += f.drift + Math.sin(f.y * 0.01) * 0.3;
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      createFlakes();
+    });
+
+    resize();
+    createFlakes();
+    drawSnow();
+
+    // Star Click -> Sparkles + Open Modal
+    const starBtn = document.getElementById('starBtn');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function spawnSparkles(x, y) {
+      const colors = ['#ffd700', '#fff3b0', '#ff6b6b', '#4ade80', '#38bdf8'];
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = `${x}px`;
+        s.style.top = `${y}px`;
+        s.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 20;
+        const dist = 60 + Math.random() * 80;
+        s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+      }
+    }
+
+    starBtn.addEventListener('click', (e) => {
+      const rect = starBtn.getBoundingClientRect();
+      spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      setTimeout(() => modal.classList.add('open'), 180);
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
